@@ -1,0 +1,52 @@
+FOOD DELIVERY ETA & DYNAMIC FEE ESTIMATOR — PROJECT REPORT
+==================================================================
+
+Dataset and target
+Source: Kaggle — Food Delivery Time Prediction by denkuznetz
+URL: https://www.kaggle.com/datasets/denkuznetz/food-delivery-time-prediction
+File: data/Food_Delivery_Times_Cleaned.csv
+Rows used: 1000
+Features: Distance_km, Weather, Traffic_Level, Time_of_Day, Vehicle_Type, Preparation_Time_min, Courier_Experience_yrs
+Target: Delivery_Time_min
+
+Preprocessing
+Numeric features: median imputation + StandardScaler.
+Categorical features: most-frequent imputation + OneHotEncoder(handle_unknown='ignore').
+Preprocessing is fitted inside a scikit-learn Pipeline using training data only to avoid leakage.
+
+Train/test split
+Training rows: 800
+Testing rows: 200
+Test size: 20%
+random_state: 336
+
+Model comparison (held-out test set)
+                     Model    MAE    RMSE     R2    Stage
+Multiple Linear Regression 6.1904 10.3992 0.7765 Baseline
+          Ridge Regression 6.1951 10.3992 0.7765 Baseline
+          Lasso Regression 6.3146 10.4547 0.7741 Baseline
+       Tuned Random Forest 7.1745 11.1781 0.7417    Tuned
+   Random Forest Regressor 7.3549 11.2516 0.7383 Baseline
+
+Hyperparameter tuning
+Random Forest tuned with 3-fold GridSearchCV on the training split only.
+Best parameters: {"model__max_depth": 12, "model__min_samples_leaf": 2, "model__n_estimators": 400}
+
+Selected model
+Model: Multiple Linear Regression
+MAE: 6.1904 minutes
+RMSE: 10.3992 minutes
+R²: 0.7765
+
+Serialization
+The complete preprocessing + estimator pipeline is saved as model/model.pkl using joblib.
+The website passes a one-row pandas DataFrame with the exact seven feature names to pipeline.predict().
+A JSON export (src/lib/ml/model-artifact.json) enables TypeScript inference without Python.
+
+Dynamic fee note
+The dataset has no delivery-fee target. Any fee shown by the website is a rule-based estimate, not an ML prediction.
+
+Reproducibility
+Run: python scripts/train_model.py
+Requirements: numpy, pandas, scikit-learn, joblib, matplotlib
+Keep package versions compatible with requirements.txt when loading the pickle artifact.

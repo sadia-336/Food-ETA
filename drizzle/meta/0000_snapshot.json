@@ -1,0 +1,117 @@
+{
+  "id": "2277b88e-50e2-4a8f-8681-c2c2162d233d",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.predictions": {
+      "name": "predictions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "distance_km": {
+          "name": "distance_km",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weather": {
+          "name": "weather",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "traffic_level": {
+          "name": "traffic_level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "time_of_day": {
+          "name": "time_of_day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vehicle_type": {
+          "name": "vehicle_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "preparation_time_min": {
+          "name": "preparation_time_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "courier_experience_yrs": {
+          "name": "courier_experience_yrs",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "predicted_eta_min": {
+          "name": "predicted_eta_min",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sla_threshold_min": {
+          "name": "sla_threshold_min",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sla_status": {
+          "name": "sla_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estimated_fee_bdt": {
+          "name": "estimated_fee_bdt",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fee_breakdown_json": {
+          "name": "fee_breakdown_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

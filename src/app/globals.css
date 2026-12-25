@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ── Deep navy/charcoal surfaces ── */
+  --color-surface-950: #080d18;   /* main bg */
+  --color-surface-900: #0b1120;   /* sidebar */
+  --color-surface-850: #0c1220;   /* topnav */
+  --color-surface-800: #111827;   /* cards */
+  --color-surface-750: #172033;   /* elevated cards */
+  --color-surface-700: #1e2d45;   /* hover surfaces */
+  --color-surface-600: #273244;   /* borders */
+
+  /* ── Keep ink-* aliases so existing code doesn't break ── */
+  --color-ink-950: #080d18;
+  --color-ink-900: #0b1120;
+  --color-ink-850: #0c1220;
+  --color-ink-800: #111827;
+  --color-ink-700: #273244;
+  --color-ink-600: #3a4a62;
+
+  /* ── Crimson red brand ── */
+  --color-brand-600: #c91f30;
+  --color-brand-500: #e32636;
+  --color-brand-400: #f04050;
+  --color-brand-300: #f87381;
+  --color-brand-100: #fde8ea;
+
+  /* ── Chart blue ── */
+  --color-chart-blue: #3b82f6;
+  --color-chart-blue-muted: rgba(59,130,246,0.15);
+
+  /* ── Semantic ── */
+  --color-success: #10b981;
+  --color-success-muted: rgba(16,185,129,0.12);
+  --color-warning: #f59e0b;
+  --color-warning-muted: rgba(245,158,11,0.12);
+  --color-danger: #ef4444;
+  --color-danger-muted: rgba(239,68,68,0.12);
+
+  /* ── Text ── */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+
+  /* Legacy alias so existing violet refs don't break */
+  --color-violet-400: #a78bfa;
+}
+
+/* ── Base ── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #080d18;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Scrollbars ── */
+* { scrollbar-width: thin; scrollbar-color: #273244 transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: #273244; border-radius: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Focus ── */
+:focus-visible { outline: 2px solid #e32636; outline-offset: 2px; }
+
+/* ── Number spinner ── */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { opacity: 0.3; }
+
+/* ── Recharts global polish ── */
+.recharts-cartesian-axis-tick text {
+  font-size: 11px;
+  fill: #64748b;
+  font-family: var(--font-sans);
+}
+.recharts-cartesian-grid line {
+  stroke: #1e2d45;
+  stroke-dasharray: 3 3;
+}
+.recharts-tooltip-cursor { fill: rgba(227,38,54,0.05); }
+.recharts-legend-item-text { font-size: 12px !important; color: #94a3b8 !important; }
+
+/* ── Entrance animations ── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.3s cubic-bezier(0.22,1,0.36,1) both; }
+
+@keyframes pulse-dot {
+  0%,100% { opacity:1; }
+  50%      { opacity:0.3; }
+}
+.animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* ── Active nav pill ── */
+.nav-active {
+  background: #e32636;
+  color: #fff;
+  border-radius: 8px;
+}
+
+/* ── KPI card spark-line pulse ── */
+@keyframes spark {
+  0%,100% { stroke-dashoffset: 0; }
+  50%      { stroke-dashoffset: -8; }
+}
+
+/* ── Red accent line used in hero ── */
+.hero-accent-line {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #e32636, transparent);
+}
+
+/* ── Thin top-border highlight on cards ── */
+.card-top-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.06), transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}

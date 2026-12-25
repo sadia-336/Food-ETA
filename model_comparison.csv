@@ -1,0 +1,6 @@
+Model,MAE,RMSE,R2,Stage
+Multiple Linear Regression,6.1904,10.3992,0.7765,Baseline
+Ridge Regression,6.1951,10.3992,0.7765,Baseline
+Lasso Regression,6.3146,10.4547,0.7741,Baseline
+Tuned Random Forest,7.1745,11.1781,0.7417,Tuned
+Random Forest Regressor,7.3549,11.2516,0.7383,Baseline

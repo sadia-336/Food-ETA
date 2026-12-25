@@ -1,0 +1,117 @@
+{
+  "project": "Food Delivery ETA & Dynamic Fee Estimator",
+  "trainedAt": "2026-12-24T19:59:14.579722+00:00",
+  "randomState": 336,
+  "dataset": {
+    "source": "Kaggle \u2014 Food Delivery Time Prediction by denkuznetz",
+    "url": "https://www.kaggle.com/datasets/denkuznetz/food-delivery-time-prediction",
+    "file": "data/Food_Delivery_Times_Cleaned.csv",
+    "nSamples": 1000,
+    "trainSamples": 800,
+    "testSamples": 200,
+    "splitRatio": "80/20",
+    "seed": 336,
+    "description": "Real-world food delivery dataset from Kaggle (denkuznetz). Contains 1,000 delivery records with seven features: distance, weather, traffic level, time of day, vehicle type, preparation time, and courier experience. Target: Delivery_Time_min.",
+    "target": "Delivery_Time_min"
+  },
+  "featureSchema": {
+    "featureOrder": [
+      "Distance_km",
+      "Weather",
+      "Traffic_Level",
+      "Time_of_Day",
+      "Vehicle_Type",
+      "Preparation_Time_min",
+      "Courier_Experience_yrs"
+    ],
+    "numeric": [
+      "Distance_km",
+      "Preparation_Time_min",
+      "Courier_Experience_yrs"
+    ],
+    "categorical": [
+      "Weather",
+      "Traffic_Level",
+      "Time_of_Day",
+      "Vehicle_Type"
+    ],
+    "levels": {
+      "Weather": [
+        "Clear",
+        "Foggy",
+        "Rainy",
+        "Snowy",
+        "Windy"
+      ],
+      "Traffic_Level": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "Time_of_Day": [
+        "Afternoon",
+        "Evening",
+        "Morning",
+        "Night"
+      ],
+      "Vehicle_Type": [
+        "Bike",
+        "Car",
+        "Scooter"
+      ]
+    }
+  },
+  "preprocessing": "ColumnTransformer: SimpleImputer(median) + StandardScaler for numeric features; SimpleImputer(most_frequent) + OneHotEncoder(handle_unknown='ignore') for categorical features. All transformers are fitted on training data only (no data leakage).",
+  "benchmarks": [
+    {
+      "model": "Multiple Linear Regression",
+      "mae": 6.1904,
+      "rmse": 10.3992,
+      "r2": 0.7765
+    },
+    {
+      "model": "Ridge Regression",
+      "mae": 6.1951,
+      "rmse": 10.3992,
+      "r2": 0.7765
+    },
+    {
+      "model": "Lasso Regression",
+      "mae": 6.3146,
+      "rmse": 10.4547,
+      "r2": 0.7741
+    },
+    {
+      "model": "Random Forest Regressor",
+      "mae": 7.3549,
+      "rmse": 11.2516,
+      "r2": 0.7383
+    },
+    {
+      "model": "Tuned Random Forest",
+      "mae": 7.1745,
+      "rmse": 11.1781,
+      "r2": 0.7417
+    }
+  ],
+  "selectedModel": "Multiple Linear Regression",
+  "selectedMetrics": {
+    "model": "Multiple Linear Regression",
+    "mae": 6.1904,
+    "rmse": 10.3992,
+    "r2": 0.7765
+  },
+  "hyperparameterTuning": {
+    "method": "3-fold GridSearchCV on training split only",
+    "bestParams": {
+      "model__max_depth": 12,
+      "model__min_samples_leaf": 2,
+      "model__n_estimators": 400
+    }
+  },
+  "artifacts": {
+    "sklearnPipeline": "model/model.pkl",
+    "webArtifact": "src/lib/ml/model-artifact.json",
+    "plots": "plots/"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.env*.local
+.env
+.vercel
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+predictions.db
+*.log
+.DS_Store
+test_predictions.csv
+plots/
+# Large binary ML artifacts — retrain locally with scripts/train_model.py
+model.pkl
+model/model.pkl
+# Kaggle dataset — download separately (see README)
+data/

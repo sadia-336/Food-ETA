@@ -224,3 +224,6 @@ print(f'Predicted ETA: {m.predict(row)[0]:.1f} min')
 - The model is static — it does not learn from new predictions. Retrain by running `python scripts/train_model.py`.
 - Fees are illustrative business rules, not ML predictions.
 - SLA threshold (60 min) is a demo default.
+## 🚀 Live App
+
+[Click Here to Open My App](https://foodeta.vercel.app/)
